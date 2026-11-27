@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materialized Linux — a Material 3 desktop distribution</title>
+<meta name="description" content="Materialized Linux: a Material 3 Expressive desktop distribution for x86_64, built on Debian 13 with a real wlroots Wayland compositor, a Qt 6 / QML shell and a from-spec CAM16/HCT dynamic color engine.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Materialized Linux">
+<meta property="og:description" content="A Material 3 Expressive desktop distribution on Debian 13 — real wlroots compositor, Qt 6 shell, dynamic CAM16/HCT theming.">
+<meta property="og:image" content="assets/desktop.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Materialized&nbsp;Linux</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#apps">Apps</a>
+      <a href="#get">Get it</a>
+      <a href="#vms">VMs</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark theme" title="Toggle dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+      <a class="btn btn-tonal hide-sm" href="https://github.com/Jihoo125/m3e-linux" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Alpha 0.2.1 · Debian 13 · x86_64</p>
+      <h1>A desktop that <em>actually</em> follows Material&nbsp;3.</h1>
+      <p class="lede">
+        Materialized Linux is a real distribution: a wlroots Wayland compositor, a Qt&nbsp;6 / QML shell,
+        and a from-spec CAM16/HCT color engine that derives the whole system theme from your wallpaper.
+        No mock data, no simulated settings, no web UI pretending to be a desktop.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-filled" href="#get">Get the live ISO</a>
+        <a class="btn btn-outline" href="https://github.com/Jihoo125/m3e-linux/wiki" rel="noopener">Read the wiki</a>
+      </div>
+      <p class="warn">
+        <strong>Alpha software.</strong> Test it in a VM or on a spare machine — not on a production system.
+      </p>
+    </div>
+    <figure class="hero-shot">
+      <img src="assets/desktop.png" alt="Materialized Linux desktop running in QEMU: top panel with workspace indicator and clock over a warm wallpaper-derived background." width="1024" height="768" loading="eager">
+      <figcaption>Live session captured from the released ISO in QEMU (UEFI).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-grid">
+    <div><span class="stat">9</span><span class="stat-label">real apps + Firefox ESR</span></div>
+    <div><span class="stat">2</span><span class="stat-label">firmwares verified (UEFI + BIOS)</span></div>
+    <div><span class="stat">CAM16</span><span class="stat-label">HCT color engine, no deps</span></div>
+    <div><span class="stat">0</span><span class="stat-label">fake settings or telemetry</span></div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>What is actually implemented</h2>
+    <p class="section-lede">Every item below runs in the released image and is covered by a test or a VM acceptance gate.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Real Wayland compositor</h3>
+        <p><code>matcomp</code> on wlroots: xdg-shell windows, layer-shell surfaces, workspaces, focus, snapping, maximize/fullscreen, XKB keyboard and libinput pointer, wlr-screencopy capture, launch hotkeys.</p>
+      </article>
+      <article class="card">
+        <h3>Material 3 engine</h3>
+        <p><code>libm3</code> is dependency-free C++20: CAM16/HCT conversion, tonal palettes, dynamic schemes, wallpaper quantization, seed scoring and contrast-aware roles.</p>
+      </article>
+      <article class="card">
+        <h3>Material 3 Expressive</h3>
+        <p>Spring-physics motion tokens, press shape morphing, emphasized variable-weight typography and the Expressive color variant — selectable live in Settings.</p>
+      </article>
+      <article class="card">
+        <h3>Wallpaper → whole system</h3>
+        <p><code>matsessiond</code> decodes the wallpaper, extracts a seed, generates light and dark schemes and writes artifacts atomically — including a Firefox <code>userChrome.css</code>. Open apps recolor within a frame.</p>
+      </article>
+      <article class="card">
+        <h3>Shell that behaves</h3>
+        <p><code>matshell</code>: panel, launcher with search over real <code>.desktop</code> entries, notifications, quick settings backed by PipeWire and the kernel backlight interface.</p>
+      </article>
+      <article class="card">
+        <h3>Verified, not claimed</h3>
+        <p>The ISO boots to an exposed QML shell in UEFI and BIOS QEMU; acceptance <em>types a real command</em> into the terminal and gates on its serial output. VMware Workstation Pro 25H2 boots too.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="screens">
+  <div class="wrap">
+    <h2>Screenshots from the released ISO</h2>
+    <p class="section-lede">Unretouched captures produced by the acceptance harness — not renders.</p>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/input-proof.png" alt="Terminal window in the live session showing a command typed by the acceptance harness, with a visible pointer cursor." width="1024" height="768" loading="lazy">
+        <figcaption><strong>End-to-end input proof.</strong> The harness types a command through the compositor into a real PTY; the visible cursor is composited in software so it appears on every virtual GPU.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/firefox.png" alt="Firefox ESR running natively on Wayland with a Material-themed chrome generated from the live wallpaper scheme." width="1024" height="768" loading="lazy">
+        <figcaption><strong>Firefox ESR, native Wayland.</strong> Packaged, not forked; the Material chrome is generated from the live scheme by the <code>matbrowser</code> wrapper.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/wallpaper.png" alt="The default Materialized dawn wallpaper used as the theme seed." width="1024" height="1024" loading="lazy">
+        <figcaption><strong>The seed.</strong> The default dawn wallpaper is quantized to pick the source color that drives every scheme role.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apps">
+  <div class="wrap">
+    <h2>The application suite</h2>
+    <p class="section-lede">Real backends throughout; unit tests wherever there is logic to test.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>App</th><th>Binary</th><th>What it really does</th></tr></thead>
+        <tbody>
+          <tr><td>Terminal</td><td><code>matterminal</code></td><td>forkpty PTY + VT/ANSI emulator · <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td></tr>
+          <tr><td>Browser</td><td><code>matbrowser</code></td><td>Firefox ESR, native Wayland, generated Material chrome · <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></td></tr>
+          <tr><td>Files</td><td><code>matfiles</code></td><td>Qt file model over the real filesystem</td></tr>
+          <tr><td>Settings</td><td><code>matsettings</code></td><td>Appearance incl. Expressive style, network info, hostname, timezone, keyboard, storage/about</td></tr>
+          <tr><td>Calculator</td><td><code>matcalc</code></td><td>Safe arithmetic parser (unit tested)</td></tr>
+          <tr><td>Text editor</td><td><code>mattext</code></td><td>Atomic document writer (unit tested)</td></tr>
+          <tr><td>Image viewer</td><td><code>matview</code></td><td>Directory browsing, metadata, navigation</td></tr>
+          <tr><td>Screenshot</td><td><code>matshot</code></td><td>wlr-screencopy-unstable-v1 client</td></tr>
+          <tr><td>Calendar</td><td><code>matcal</code></td><td>Persistent local events in JSON (unit tested)</td></tr>
+          <tr><td>System monitor</td><td><code>matsysmon</code></td><td><code>/proc</code> process statistics</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="get">
+  <div class="wrap">
+    <h2>Get it</h2>
+    <p class="section-lede">The current release is <strong>Alpha 0.2.1</strong>. The ISO is a hybrid UEFI/BIOS Debian 13 live image — nothing is installed until you choose to.</p>
+    <div class="get-grid">
+      <div class="card get-card">
+        <h3>Release &amp; source</h3>
+        <p>Tagged releases, release checklists and the full source live on GitHub.</p>
+        <div class="btn-row">
+          <a class="btn btn-filled" href="https://github.com/Jihoo125/m3e-linux/releases/tag/v0.2.1" rel="noopener">v0.2.1 release</a>
+          <a class="btn btn-outline" href="https://github.com/Jihoo125/m3e-linux" rel="noopener">Repository</a>
+        </div>
+        <p class="fine">The 1.3&nbsp;GB ISO is not committed to git. Its checksum and package manifest are recorded in <code>docs/releases/</code>; build it from source with the instructions below if you need the image itself.</p>
+      </div>
+      <div class="card get-card">
+        <h3>Verify your image</h3>
+        <p>SHA-256 of <code>materialized-0.2.1-amd64.iso</code>:</p>
+        <div class="hash">
+          <code id="sha">c5d2b42c33d477f3a6480614822d8b98aadb05869f5f062afad469ebc1d73886</code>
+          <button class="btn btn-tonal btn-sm" type="button" id="copyHash">Copy</button>
+        </div>
+        <pre class="code"><code>sha256sum materialized-0.2.1-amd64.iso</code></pre>
+      </div>
+      <div class="card get-card">
+        <h3>Build the ISO yourself</h3>
+        <pre class="code"><code>bash build/bootstrap-wsl.sh --all
+bash build/bootstrap-runtime.sh
+bash platform/iso/build.sh</code></pre>
+        <p class="fine">Debian 13 is the release target; Ubuntu 22.04 (WSL2) is the supported development environment.</p>
+      </div>
+      <div class="card get-card">
+        <h3>Try it in QEMU</h3>
+        <pre class="code"><code>bash tests/vm/run-qemu.sh \
+  --iso build/iso/materialized-0.2.1-amd64.iso \
+  --mode uefi</code></pre>
+        <p class="fine">Swap <code>--mode bios</code> for the legacy firmware path. Both are gated by the same acceptance checks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="vms">
+  <div class="wrap">
+    <h2>Running it on a hypervisor</h2>
+    <p class="section-lede">
+      The compositor renders with pixman onto a DRM/KMS output, so the guest needs a virtual GPU with a real
+      DRM driver. <strong>Secure Boot must be off</strong> (the GRUB images are unsigned); 3D acceleration is not required.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hypervisor</th><th>Graphics</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>QEMU / KVM (q35)</td><td>virtio-vga</td><td><span class="pill ok">Verified · UEFI + BIOS</span></td></tr>
+          <tr><td>VMware Workstation Pro 25H2</td><td>SVGA II, 3D off</td><td><span class="pill ok">Verified · boot + input</span></td></tr>
+          <tr><td>VirtualBox 7.x</td><td>VMSVGA, 3D off</td><td><span class="pill">Expected to work</span></td></tr>
+          <tr><td>Hyper-V (Generation 2)</td><td>hyperv_drm</td><td><span class="pill">Expected to work</span></td></tr>
+          <tr><td>GNOME Boxes / virt-manager</td><td>virtio video</td><td><span class="pill">Expected to work</span></td></tr>
+          <tr><td>UTM (Apple Silicon)</td><td>virtio-gpu-pci, emulate x86_64</td><td><span class="pill">Works, slow (TCG)</span></td></tr>
+          <tr><td>Any fbdev-only video / Secure Boot on</td><td>—</td><td><span class="pill bad">Unsupported</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Give the guest ≥ 2 vCPUs and ≥ 3 GB RAM. Full per-hypervisor setup:
+      <a href="https://github.com/Jihoo125/m3e-linux/blob/main/docs/RUNNING-ON-VMS.md" rel="noopener">docs/RUNNING-ON-VMS.md</a>.</p>
+  </div>
+</section>
+
+<section class="section alt" id="roadmap">
+  <div class="wrap">
+    <h2>Where it is going</h2>
+    <div class="roadmap">
+      <div class="card">
+        <h3><span class="pill ok">Released</span> Alpha 0.2.1</h3>
+        <p>Input and cursor correctness: the libinput backend is actually created, new windows take keyboard focus, software cursors are visible on every virtual GPU, and the demo autostart was removed — apps open only on user action.</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill">In development</span> Alpha 0.3.0</h3>
+        <p>A graphical installer wizard over the safe installer core, an interactive desktop (right-click context menu, double-click launcher), and fully working workspaces with a compositor control socket, <code>matcompctl</code> and panel switcher.</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill">Planned</span> System integration</h3>
+        <p>Lock screen with PAM, Night Light, XWayland, full NetworkManager/BlueZ/audio/display settings, a PackageKit software center and a music player.</p>
+      </div>
+    </div>
+    <p class="fine">Tracking lives in <a href="https://github.com/Jihoo125/m3e-linux/blob/main/docs/ROADMAP.md" rel="noopener">docs/ROADMAP.md</a> and the release checklists.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-text">Materialized Linux</p>
+      <p class="fine">A Material 3 desktop distribution on Debian 13. MIT licensed; third-party notices in <code>NOTICE.md</code>.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/Jihoo125/m3e-linux" rel="noopener">Repository</a>
+      <a href="https://github.com/Jihoo125/m3e-linux/wiki" rel="noopener">Wiki</a>
+      <a href="https://github.com/Jihoo125/m3e-linux/blob/main/docs/BUILDING.md" rel="noopener">Building</a>
+      <a href="https://github.com/Jihoo125/m3e-linux/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a>
+      <a href="https://github.com/Jihoo125/m3e-linux/blob/main/SECURITY.md" rel="noopener">Security</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
