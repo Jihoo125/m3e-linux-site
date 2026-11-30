@@ -46,7 +46,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Alpha 0.2.1 · Debian 13 · x86_64</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Alpha 0.3.0 · Debian 13 · x86_64</p>
       <h1>A desktop that <em>actually</em> follows Material&nbsp;3.</h1>
       <p class="lede">
         Materialized Linux is a real distribution: a wlroots Wayland compositor, a Qt&nbsp;6 / QML shell,
@@ -124,6 +124,10 @@
         <figcaption><strong>Firefox ESR, native Wayland.</strong> Packaged, not forked; the Material chrome is generated from the live scheme by the <code>matbrowser</code> wrapper.</figcaption>
       </figure>
       <figure class="shot">
+        <img src="assets/installer.png" alt="The Materialized Linux graphical installer wizard running in the live session: welcome page, firmware auto-detected as UEFI, and a real disk list with live media excluded." width="1024" height="768" loading="lazy">
+        <figcaption><strong>Graphical installer.</strong> <code>matinstall</code> wraps the safe installer core: real disk enumeration, dry-run plan, explicit erase confirmation, live progress. Openable from the desktop menu or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>.</figcaption>
+      </figure>
+      <figure class="shot">
         <img src="assets/wallpaper.png" alt="The default Materialized dawn wallpaper used as the theme seed." width="1024" height="1024" loading="lazy">
         <figcaption><strong>The seed.</strong> The default dawn wallpaper is quantized to pick the source color that drives every scheme role.</figcaption>
       </figure>
@@ -158,25 +162,25 @@
 <section class="section alt" id="get">
   <div class="wrap">
     <h2>Get it</h2>
-    <p class="section-lede">The current release is <strong>Alpha 0.2.1</strong>. The ISO is a hybrid UEFI/BIOS Debian 13 live image — nothing is installed until you choose to.</p>
+    <p class="section-lede">The current release is <strong>Alpha 0.3.0</strong>. The ISO is a hybrid UEFI/BIOS Debian 13 live image — nothing is installed until you choose to.</p>
     <div class="get-grid">
       <div class="card get-card">
         <h3>Release &amp; source</h3>
         <p>Tagged releases, release checklists and the full source live on GitHub.</p>
         <div class="btn-row">
-          <a class="btn btn-filled" href="https://github.com/Jihoo125/m3e-linux/releases/tag/v0.2.1" rel="noopener">v0.2.1 release</a>
+          <a class="btn btn-filled" href="https://github.com/Jihoo125/m3e-linux/releases/tag/v0.3.0" rel="noopener">v0.3.0 release</a>
           <a class="btn btn-outline" href="https://github.com/Jihoo125/m3e-linux" rel="noopener">Repository</a>
         </div>
         <p class="fine">The 1.3&nbsp;GB ISO is not committed to git. Its checksum and package manifest are recorded in <code>docs/releases/</code>; build it from source with the instructions below if you need the image itself.</p>
       </div>
       <div class="card get-card">
         <h3>Verify your image</h3>
-        <p>SHA-256 of <code>materialized-0.2.1-amd64.iso</code>:</p>
+        <p>SHA-256 of <code>materialized-0.3.0-amd64.iso</code>:</p>
         <div class="hash">
-          <code id="sha">c5d2b42c33d477f3a6480614822d8b98aadb05869f5f062afad469ebc1d73886</code>
+          <code id="sha">6c21c31e6166e907b614a7e4cb5efced28a9f7ee0e1b6ac9c99c62edc38f948b</code>
           <button class="btn btn-tonal btn-sm" type="button" id="copyHash">Copy</button>
         </div>
-        <pre class="code"><code>sha256sum materialized-0.2.1-amd64.iso</code></pre>
+        <pre class="code"><code>sha256sum materialized-0.3.0-amd64.iso</code></pre>
       </div>
       <div class="card get-card">
         <h3>Build the ISO yourself</h3>
@@ -188,7 +192,7 @@ bash platform/iso/build.sh</code></pre>
       <div class="card get-card">
         <h3>Try it in QEMU</h3>
         <pre class="code"><code>bash tests/vm/run-qemu.sh \
-  --iso build/iso/materialized-0.2.1-amd64.iso \
+  --iso build/iso/materialized-0.3.0-amd64.iso \
   --mode uefi</code></pre>
         <p class="fine">Swap <code>--mode bios</code> for the legacy firmware path. Both are gated by the same acceptance checks.</p>
       </div>
@@ -227,12 +231,12 @@ bash platform/iso/build.sh</code></pre>
     <h2>Where it is going</h2>
     <div class="roadmap">
       <div class="card">
-        <h3><span class="pill ok">Released</span> Alpha 0.2.1</h3>
-        <p>Input and cursor correctness: the libinput backend is actually created, new windows take keyboard focus, software cursors are visible on every virtual GPU, and the demo autostart was removed — apps open only on user action.</p>
+        <h3><span class="pill ok">Released</span> Alpha 0.3.0</h3>
+        <p>A real graphical installer wizard over the safe installer core, an interactive desktop (right-click Material 3 menu, double-click launcher), and fully working workspaces with a compositor control socket, <code>matcompctl</code> and a panel switcher.</p>
       </div>
       <div class="card">
-        <h3><span class="pill">In development</span> Alpha 0.3.0</h3>
-        <p>A graphical installer wizard over the safe installer core, an interactive desktop (right-click context menu, double-click launcher), and fully working workspaces with a compositor control socket, <code>matcompctl</code> and panel switcher.</p>
+        <h3><span class="pill ok">Released</span> Alpha 0.2.1</h3>
+        <p>Input and cursor correctness: the libinput backend is actually created, new windows take keyboard focus, software cursors are visible on every virtual GPU, and the demo autostart was removed — apps open only on user action.</p>
       </div>
       <div class="card">
         <h3><span class="pill">Planned</span> System integration</h3>

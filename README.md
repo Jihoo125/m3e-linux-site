@@ -54,8 +54,7 @@ python3 -m http.server 8080
 
 ## Updating for a new release
 
-The site currently documents **Alpha 0.2.1** (the released version) and notes Alpha 0.3.0
-as in development. When a new version ships:
+The site currently documents **Alpha 0.3.0** (the released version).
 
 1. Update the version strings, ISO filename and SHA-256 in `index.html`
    (the checksum is in the `#sha` element).
