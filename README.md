@@ -11,37 +11,24 @@ a Material 3 desktop distribution on Debian 13.
 A plain static site — no framework, no bundler, no build step:
 
 ```
-index.html     single-page site (features, screenshots, apps, download, VMs, roadmap)
-styles.css     Material 3 light/dark tokens derived from the dawn wallpaper seed
-app.js         theme toggle (persisted), scroll reveal, checksum copy
-assets/        real screenshots captured by the distribution's VM acceptance harness
+index.html              single-page site (features, screenshots, apps, download, VMs, roadmap)
+styles.css              Material 3 light/dark tokens derived from the dawn wallpaper seed
+app.js                  theme toggle (persisted), scroll reveal, checksum copy
+assets/                 real screenshots captured by the distribution's VM acceptance harness
 favicon.svg
-vercel.json    static deployment config (clean URLs, asset caching, security headers)
+.github/workflows/      GitHub Actions deploy to GitHub Pages
 ```
 
 No analytics, no trackers, no telemetry. The only external request is the Google Fonts stylesheet.
 
-## Deploy on Vercel
+## Deploy (GitHub Actions / GitHub Pages)
 
-1. Push this repository to GitHub (already done if you are reading it there).
-2. In Vercel: **Add New… → Project → Import** this repository.
-3. Settings — leave everything at the static defaults:
-   - **Framework Preset:** `Other`
-   - **Build Command:** *(empty / overridden by `vercel.json`)*
-   - **Output Directory:** `.`
-   - **Install Command:** *(empty)*
-4. **Deploy**. Every push to the default branch redeploys automatically.
+Every push to `main` runs `.github/workflows/deploy.yml`, which stages the static files
+into `_site/` and publishes them via `actions/deploy-pages`.
 
-Or from the CLI:
-
-```bash
-npm i -g vercel
-vercel        # preview deployment
-vercel --prod # production deployment
-```
-
-`vercel.json` sets `buildCommand: null` and `outputDirectory: "."`, so Vercel serves the
-files as-is; there is nothing to compile.
+In repository **Settings → Pages**:
+- **Source:** `GitHub Actions`
+- Configure any custom domain there if desired.
 
 ## Preview locally
 
@@ -54,7 +41,7 @@ python3 -m http.server 8080
 
 ## Updating for a new release
 
-The site currently documents **Alpha 0.3.0** (the released version).
+The site currently documents **Alpha 0.3.4** (the released version).
 
 1. Update the version strings, ISO filename and SHA-256 in `index.html`
    (the checksum is in the `#sha` element).
@@ -62,6 +49,7 @@ The site currently documents **Alpha 0.3.0** (the released version).
    - `desktop.png` ← `build/vm/boot-uefi.png`
    - `input-proof.png` ← `build/vm/input-uefi.png`
    - `firefox.png` ← `build/vm/apps-uefi.png`
+   - `installer.png` ← `build/vm/installer-uefi.png`
 3. Move the roadmap cards along (released / in development / planned).
 
 Only use real captures and real checksums from the distribution repository — the site
